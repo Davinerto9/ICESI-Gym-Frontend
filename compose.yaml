@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: ../proyecto-final-pepitosnet/proyectoFinal
+      dockerfile: Dockerfile
+    container_name: spring_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://aws-0-us-west-2.pooler.supabase.com:6543/postgres?prepareThreshold=0
+      - SPRING_DATASOURCE_USERNAME=postgres.srbntzbcetauduysxtiv
+      - SPRING_DATASOURCE_PASSWORD=dMPYRtZB4NVm3Zel
+      - APP_SECURITY_SECRETKEY=2604a78c0f4e263277565d52ddd684624ce50d775fc0fdd18b3b1c73e2b47032
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: react_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
